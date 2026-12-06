@@ -1,0 +1,1485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="DukaPay - Complete Shop Management and Credit Tracking System">
+
+    <meta name="theme-color" content="#101827">
+
+    <title>DukaPay | Shop Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =================================
+         SIDEBAR AND NAVIGATION
+    ================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">D</div>
+            <div>
+                <h2>DukaPay</h2>
+                <small>Smart Shop Management</small>
+            </div>
+        </div>
+
+        <div class="shop-profile">
+            <div class="shop-avatar">S</div>
+            <div>
+                <h4 id="sidebar-shop-name">My Shop</h4>
+                <small>Administrator</small>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="#dashboard"
+               class="nav-link active"
+               data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#customers"
+               class="nav-link"
+               data-page="customers">
+                <span>♙</span> Customers
+            </a>
+
+            <a href="#credit"
+               class="nav-link"
+               data-page="credit">
+                <span>▤</span> Deni Management
+            </a>
+
+            <a href="#payments"
+               class="nav-link"
+               data-page="payments">
+                <span>↗</span> Payments
+            </a>
+
+            <a href="#stock"
+               class="nav-link"
+               data-page="stock">
+                <span>▣</span> Stock Management
+            </a>
+
+            <p class="nav-heading">BUSINESS MANAGEMENT</p>
+
+            <a href="#reports"
+               class="nav-link"
+               data-page="reports">
+                <span>▥</span> Reports & Analytics
+            </a>
+
+            <a href="#settings"
+               class="nav-link"
+               data-page="settings">
+                <span>⚙</span> Settings & Security
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>DukaPay v1.0.0</p>
+            <small>Built for Kenyan businesses</small>
+        </div>
+
+    </aside>
+
+
+    <!-- =================================
+         MAIN APPLICATION
+    ================================== -->
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div class="header-title">
+                <button id="menu-toggle"
+                        type="button"
+                        aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <h2 id="page-title">Dashboard</h2>
+                    <p id="page-subtitle">
+                        Welcome! Here is your business overview.
+                    </p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button type="button"
+                        class="notification-btn"
+                        aria-label="Notifications">
+                    ♧
+                </button>
+
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Shop Owner</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             MODULE 1: DASHBOARD
+        ================================== -->
+
+        <section class="page-section active"
+                 id="dashboard">
+
+            <div class="welcome-banner">
+
+                <div>
+                    <h2>Welcome to DukaPay 👋</h2>
+
+                    <p>
+                        Manage your customers, credit, payments,
+                        inventory and business performance in one place.
+                    </p>
+                </div>
+
+                <div class="welcome-date">
+                    <span id="current-date">Today</span>
+                </div>
+
+            </div>
+
+
+            <!-- BUSINESS STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon green">KES</div>
+                    <p>Total Sales</p>
+                    <h2 id="total-sales">KES 0.00</h2>
+                    <small>Recorded sales</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">D</div>
+                    <p>Total Unpaid Deni</p>
+                    <h2 id="total-debt">KES 0.00</h2>
+                    <small>Outstanding customer debts</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <p>Total Customers</p>
+                    <h2 id="total-customers">0</h2>
+                    <small>Registered customers</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">↗</div>
+                    <p>Payments Received</p>
+                    <h2 id="total-payments">KES 0.00</h2>
+                    <small>Total recorded payments</small>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD CONTENT -->
+
+            <div class="dashboard-grid">
+
+                <div class="content-card">
+
+                    <div class="card-header">
+                        <h3>Recent Transactions</h3>
+
+                        <button class="text-btn"
+                                type="button"
+                                data-page="payments">
+                            View all
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Transaction</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recent-transactions">
+                                <tr>
+                                    <td colspan="4">
+                                        No transactions recorded yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="card-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button type="button"
+                                class="quick-action"
+                                data-page="customers">
+                            <span>♙</span>
+                            Add Customer
+                        </button>
+
+                        <button type="button"
+                                class="quick-action"
+                                data-page="credit">
+                            <span>＋</span>
+                            Record Deni
+                        </button>
+
+                        <button type="button"
+                                class="quick-action"
+                                data-page="payments">
+                            <span>↗</span>
+                            Record Payment
+                        </button>
+
+                        <button type="button"
+                                class="quick-action"
+                                data-page="stock">
+                            <span>▣</span>
+                            Add Product
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             MODULE 2: CUSTOMER MANAGEMENT
+        ================================== -->
+
+        <section class="page-section"
+                 id="customers">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Customer Management</h2>
+                    <p>
+                        Register, search and manage your shop customers.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="primary-btn"
+                        id="show-customer-form">
+                    + Add Customer
+                </button>
+
+            </div>
+
+
+            <!-- CUSTOMER REGISTRATION FORM -->
+
+            <div class="content-card form-card"
+                 id="customer-form-card"
+                 hidden>
+
+                <h3>Register New Customer</h3>
+
+                <form id="customer-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="customer-name">
+                                Full Name *
+                            </label>
+
+                            <input type="text"
+                                   id="customer-name"
+                                   placeholder="Enter customer name"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-phone">
+                                Phone Number *
+                            </label>
+
+                            <input type="tel"
+                                   id="customer-phone"
+                                   placeholder="0712345678"
+                                   maxlength="15"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-location">
+                                Location
+                            </label>
+
+                            <input type="text"
+                                   id="customer-location"
+                                   placeholder="Customer location">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-email">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   id="customer-email"
+                                   placeholder="customer@example.com">
+                        </div>
+
+                    </div>
+
+                    <div class="form-buttons">
+
+                        <button type="submit" class="primary-btn">
+                            Save Customer
+                        </button>
+
+                        <button type="button"
+                                class="secondary-btn"
+                                data-close="customer-form-card">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- CUSTOMER STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Customers</p>
+                    <h2 id="customer-count">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Customers With Deni</p>
+                    <h2 id="customers-with-debt">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Customer Balances</p>
+                    <h2 id="customer-debt-total">KES 0.00</h2>
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOMER TABLE -->
+
+            <div class="content-card">
+
+                <div class="card-header">
+                    <h3>All Customers</h3>
+
+                    <input type="search"
+                           id="customer-search"
+                           placeholder="Search name or phone...">
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Customer Name</th>
+                                <th>Phone</th>
+                                <th>Location</th>
+                                <th>Outstanding Balance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customers-table">
+                            <tr>
+                                <td colspan="6">
+                                    No customers registered.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             MODULE 3: DENI MANAGEMENT
+        ================================== -->
+
+        <section class="page-section"
+                 id="credit">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Deni Management</h2>
+                    <p>
+                        Record and monitor goods taken by customers on credit.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="primary-btn"
+                        id="show-credit-form">
+                    + Record New Deni
+                </button>
+
+            </div>
+
+
+            <!-- CREDIT STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Outstanding Deni</p>
+                    <h2 id="credit-total">KES 0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Credit Records</p>
+                    <h2 id="credit-count">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Customers With Deni</p>
+                    <h2 id="credit-customers">0</h2>
+                </div>
+
+            </div>
+
+
+            <!-- RECORD CREDIT FORM -->
+
+            <div class="content-card form-card"
+                 id="credit-form-card"
+                 hidden>
+
+                <h3>Record New Credit</h3>
+
+                <form id="credit-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="credit-customer">
+                                Select Customer *
+                            </label>
+
+                            <select id="credit-customer" required>
+                                <option value="">
+                                    Select customer
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="credit-item">
+                                Items Taken *
+                            </label>
+
+                            <input type="text"
+                                   id="credit-item"
+                                   placeholder="e.g. Sugar, Rice, Unga"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="credit-amount">
+                                Amount (KES) *
+                            </label>
+
+                            <input type="number"
+                                   id="credit-amount"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="Enter amount"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="credit-date">
+                                Date *
+                            </label>
+
+                            <input type="date"
+                                   id="credit-date"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="credit-due-date">
+                                Payment Deadline
+                            </label>
+
+                            <input type="date"
+                                   id="credit-due-date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="credit-notes">
+                                Additional Notes
+                            </label>
+
+                            <input type="text"
+                                   id="credit-notes"
+                                   placeholder="Optional notes">
+                        </div>
+
+                    </div>
+
+                    <div class="form-buttons">
+
+                        <button type="submit" class="primary-btn">
+                            Save Credit
+                        </button>
+
+                        <button type="button"
+                                class="secondary-btn"
+                                data-close="credit-form-card">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- CREDIT RECORDS -->
+
+            <div class="content-card">
+
+                <div class="card-header">
+                    <h3>Customer Credit Records</h3>
+
+                    <input type="search"
+                           id="credit-search"
+                           placeholder="Search customer or item...">
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Credit ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Original Amount</th>
+                                <th>Remaining Balance</th>
+                                <th>Date</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="credit-table">
+                            <tr>
+                                <td colspan="9">
+                                    No credit records available.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             MODULE 4: PAYMENT MANAGEMENT
+        ================================== -->
+
+        <section class="page-section"
+                 id="payments">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Payment Management</h2>
+                    <p>
+                        Record, monitor and manage customer payments.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="primary-btn"
+                        id="show-payment-form">
+                    + Record Payment
+                </button>
+
+            </div>
+
+
+            <!-- PAYMENT STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Payments</p>
+                    <h2 id="payment-total">KES 0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Cash Payments</p>
+                    <h2 id="cash-total">KES 0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>M-Pesa Payments</p>
+                    <h2 id="mpesa-total">KES 0.00</h2>
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT FORM -->
+
+            <div class="content-card form-card"
+                 id="payment-form-card"
+                 hidden>
+
+                <h3>Record Customer Payment</h3>
+
+                <form id="payment-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="payment-customer">
+                                Customer *
+                            </label>
+
+                            <select id="payment-customer" required>
+                                <option value="">
+                                    Select customer
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment-credit">
+                                Credit Record
+                            </label>
+
+                            <select id="payment-credit">
+                                <option value="">
+                                    Select credit record
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment-amount">
+                                Amount Paid (KES) *
+                            </label>
+
+                            <input type="number"
+                                   id="payment-amount"
+                                   min="0.01"
+                                   step="0.01"
+                                   required
+                                   placeholder="Enter amount">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment-method">
+                                Payment Method *
+                            </label>
+
+                            <select id="payment-method" required>
+                                <option value="Cash">Cash</option>
+                                <option value="M-Pesa">M-Pesa</option>
+                                <option value="Bank">Bank</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment-code">
+                                M-Pesa Transaction Code
+                            </label>
+
+                            <input type="text"
+                                   id="payment-code"
+                                   placeholder="e.g. QAB123XYZ">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment-date">
+                                Payment Date *
+                            </label>
+
+                            <input type="date"
+                                   id="payment-date"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment-notes">
+                                Payment Notes
+                            </label>
+
+                            <input type="text"
+                                   id="payment-notes"
+                                   placeholder="Optional notes">
+                        </div>
+
+                    </div>
+
+                    <div class="form-buttons">
+
+                        <button type="submit" class="primary-btn">
+                            Save Payment
+                        </button>
+
+                        <button type="button"
+                                class="secondary-btn"
+                                data-close="payment-form-card">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PAYMENT HISTORY -->
+
+            <div class="content-card">
+
+                <div class="card-header">
+                    <h3>Payment History</h3>
+
+                    <input type="search"
+                           id="payment-search"
+                           placeholder="Search payment records...">
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Receipt ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Transaction Code</th>
+                                <th>Date</th>
+                                <th>Receipt</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="payments-table">
+                            <tr>
+                                <td colspan="7">
+                                    No payments recorded.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             MODULE 5: STOCK MANAGEMENT
+        ================================== -->
+
+        <section class="page-section"
+                 id="stock">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Stock Management</h2>
+                    <p>
+                        Manage products, quantities, prices and stock levels.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="primary-btn"
+                        id="show-product-form">
+                    + Add Product
+                </button>
+
+            </div>
+
+
+            <!-- STOCK STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Products</p>
+                    <h2 id="product-count">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Stock Value</p>
+                    <h2 id="stock-value">KES 0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Low Stock Items</p>
+                    <h2 id="low-stock-count">0</h2>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT FORM -->
+
+            <div class="content-card form-card"
+                 id="product-form-card"
+                 hidden>
+
+                <h3>Add New Product</h3>
+
+                <form id="product-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="product-name">
+                                Product Name *
+                            </label>
+
+                            <input type="text"
+                                   id="product-name"
+                                   placeholder="e.g. Sugar"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-category">
+                                Product Category
+                            </label>
+
+                            <input type="text"
+                                   id="product-category"
+                                   placeholder="e.g. Food">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-cost">
+                                Buying Price (KES) *
+                            </label>
+
+                            <input type="number"
+                                   id="product-cost"
+                                   min="0"
+                                   step="0.01"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-price">
+                                Selling Price (KES) *
+                            </label>
+
+                            <input type="number"
+                                   id="product-price"
+                                   min="0"
+                                   step="0.01"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-quantity">
+                                Available Quantity *
+                            </label>
+
+                            <input type="number"
+                                   id="product-quantity"
+                                   min="0"
+                                   step="1"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-alert">
+                                Low Stock Alert Level
+                            </label>
+
+                            <input type="number"
+                                   id="product-alert"
+                                   min="0"
+                                   value="5">
+                        </div>
+
+                    </div>
+
+                    <div class="form-buttons">
+
+                        <button type="submit" class="primary-btn">
+                            Save Product
+                        </button>
+
+                        <button type="button"
+                                class="secondary-btn"
+                                data-close="product-form-card">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- INVENTORY TABLE -->
+
+            <div class="content-card">
+
+                <div class="card-header">
+                    <h3>Available Products</h3>
+
+                    <input type="search"
+                           id="product-search"
+                           placeholder="Search products...">
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Buying Price</th>
+                                <th>Selling Price</th>
+                                <th>Quantity</th>
+                                <th>Stock Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="products-table">
+                            <tr>
+                                <td colspan="8">
+                                    No products added.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             MODULE 6: REPORTS & ANALYTICS
+        ================================== -->
+
+        <section class="page-section"
+                 id="reports">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Reports & Analytics</h2>
+                    <p>
+                        Understand your shop's financial performance.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- REPORT STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Sales</p>
+                    <h2 id="report-sales">KES 0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Payments</p>
+                    <h2 id="report-payments">KES 0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Outstanding Deni</p>
+                    <h2 id="report-debt">KES 0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Estimated Profit</p>
+                    <h2 id="report-profit">KES 0.00</h2>
+                </div>
+
+            </div>
+
+
+            <!-- REPORT FILTERS -->
+
+            <div class="content-card">
+
+                <h3>Generate Business Report</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="report-type">
+                            Report Type
+                        </label>
+
+                        <select id="report-type">
+                            <option value="all">All Transactions</option>
+                            <option value="sales">Sales</option>
+                            <option value="credit">Credit Records</option>
+                            <option value="payments">Payments</option>
+                            <option value="stock">Stock</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-start">
+                            Start Date
+                        </label>
+
+                        <input type="date" id="report-start">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-end">
+                            End Date
+                        </label>
+
+                        <input type="date" id="report-end">
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="button"
+                            class="primary-btn"
+                            id="generate-report">
+                        Generate Report
+                    </button>
+
+                    <button type="button"
+                            class="secondary-btn"
+                            id="export-csv">
+                        Download CSV
+                    </button>
+
+                    <button type="button"
+                            class="secondary-btn"
+                            id="print-report">
+                        Print Report
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- REPORT RESULTS -->
+
+            <div class="content-card">
+
+                <div class="card-header">
+                    <h3>Report Results</h3>
+                </div>
+
+                <div id="report-results">
+                    <p>
+                        Select a report type and date range,
+                        then generate your report.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- CHART AREA -->
+
+            <div class="content-card">
+
+                <h3>Business Performance</h3>
+
+                <div id="performance-chart">
+                    <p>
+                        Your business performance chart
+                        will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             MODULE 7: SETTINGS & SECURITY
+        ================================== -->
+
+        <section class="page-section"
+                 id="settings">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Settings & Security</h2>
+                    <p>
+                        Configure your shop and manage your application.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- SHOP INFORMATION -->
+
+            <div class="content-card">
+
+                <h3>Shop Information</h3>
+
+                <p>
+                    Enter your business information and M-Pesa details.
+                </p>
+
+                <form id="shop-settings-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="shop-name">
+                                Shop Name
+                            </label>
+
+                            <input type="text"
+                                   id="shop-name"
+                                   placeholder="Enter shop name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shop-owner">
+                                Owner Name
+                            </label>
+
+                            <input type="text"
+                                   id="shop-owner"
+                                   placeholder="Enter owner name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shop-phone">
+                                Shop Phone
+                            </label>
+
+                            <input type="tel"
+                                   id="shop-phone"
+                                   placeholder="0712345678">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shop-email">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   id="shop-email"
+                                   placeholder="shop@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shop-location">
+                                Shop Location
+                            </label>
+
+                            <input type="text"
+                                   id="shop-location"
+                                   placeholder="Enter shop location">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shop-till">
+                                M-Pesa Till Number
+                            </label>
+
+                            <input type="text"
+                                   id="shop-till"
+                                   placeholder="Enter Till Number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shop-paybill">
+                                M-Pesa Paybill Number
+                            </label>
+
+                            <input type="text"
+                                   id="shop-paybill"
+                                   placeholder="Enter Paybill Number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shop-account">
+                                Paybill Account Number
+                            </label>
+
+                            <input type="text"
+                                   id="shop-account"
+                                   placeholder="Enter account number">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Save Shop Information
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- ACCOUNT MANAGEMENT -->
+
+            <div class="content-card">
+
+                <h3>Account Management</h3>
+
+                <p>
+                    Manage administrator and staff account settings.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="admin-name">
+                            Administrator Name
+                        </label>
+
+                        <input type="text"
+                               id="admin-name"
+                               placeholder="Administrator name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="admin-email">
+                            Administrator Email
+                        </label>
+
+                        <input type="email"
+                               id="admin-email"
+                               placeholder="Administrator email">
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="secondary-btn"
+                        id="save-admin">
+                    Save Account Details
+                </button>
+
+                <p class="settings-note">
+                    Staff accounts and secure password management
+                    will be implemented in the authentication stage.
+                </p>
+
+            </div>
+
+
+            <!-- DATA MANAGEMENT -->
+
+            <div class="content-card">
+
+                <h3>Data Management</h3>
+
+                <p>
+                    Create backups and restore your shop records.
+                </p>
+
+                <div class="form-buttons">
+
+                    <button type="button"
+                            class="primary-btn"
+                            id="backup-data">
+                        Download Backup
+                    </button>
+
+                    <button type="button"
+                            class="secondary-btn"
+                            id="restore-data-btn">
+                        Restore Backup
+                    </button>
+
+                    <input type="file"
+                           id="restore-file"
+                           accept=".json"
+                           hidden>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPLICATION PREFERENCES -->
+
+            <div class="content-card">
+
+                <h3>Application Preferences</h3>
+
+                <div class="form-group">
+                    <label for="currency-setting">
+                        Currency
+                    </label>
+
+                    <select id="currency-setting">
+                        <option value="KES">Kenyan Shilling (KES)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="business-language">
+                        Language
+                    </label>
+
+                    <select id="business-language">
+                        <option value="en">English</option>
+                        <option value="sw">Kiswahili</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- DANGER ZONE -->
+
+            <div class="content-card danger-card">
+
+                <h3>Danger Zone</h3>
+
+                <p>
+                    Resetting application data may permanently
+                    delete saved records. Always create a backup first.
+                </p>
+
+                <button type="button"
+                        class="danger-btn"
+                        id="reset-data">
+                    Reset Application Data
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             APPLICATION FOOTER
+        ================================== -->
+
+        <footer class="main-footer">
+
+            <p>
+                © 2026 DukaPay. All rights reserved.
+            </p>
+
+            <small>
+                Smart Shop Management System | Kenya 🇰🇪
+            </small>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="app.js"></script>
+
+</body>
+</html>
